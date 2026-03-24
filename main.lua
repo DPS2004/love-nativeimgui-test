@@ -9,6 +9,11 @@ end
 
 function love.draw()
 	love.graphics.print("Hello from " .. love.graphics.getRendererInfo())
-	love.graphics.print(love.imgui.getNumber(),0,40)
+	if love.imgui.getCaptureMouse() then
+		love.graphics.print('capturing mouse!',0,40)
+	end
+	if love.imgui.getCaptureKeyboard() then
+		love.graphics.print('capturing KB!',0,80)
+	end
 	love.graphics.circle('fill',love.mouse.getX(),love.mouse.getY(),10)
 end
